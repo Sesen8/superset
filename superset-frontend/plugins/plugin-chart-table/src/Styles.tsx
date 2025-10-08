@@ -94,12 +94,43 @@ export default styled.div`
     }
 
     .dt-pagination {
-      text-align: right;
+      text-align: center;
       /* use padding instead of margin so clientHeight can capture it */
       padding-top: 0.5em;
     }
     .dt-pagination .pagination {
       margin: 0;
+    }
+    
+    .dt-pagination .pagination > li {
+      display: inline;
+      margin: 0 ${theme.gridUnit / 2}px;
+    }
+
+    .dt-pagination .pagination > li > a,
+      .dt-pagination .pagination > li > span {
+      background-color: ${theme.colors.grayscale.light5};
+      color: ${theme.colors.grayscale.dark2};
+      border: 1px solid ${theme.colors.grayscale.light2};
+      padding: ${theme.gridUnit * 2}px ${theme.gridUnit * 3}px; 
+      border-radius: ${theme.borderRadius}px;
+      display: inline-block;
+      text-decoration: none;
+      min-width: ${theme.gridUnit * 4}px;
+      text-align: center;
+    }
+
+    .dt-pagination .pagination > li.active > a,
+      .dt-pagination .pagination > li.active > span {
+      background-color: ${theme.colors.primary.base};
+      color: ${theme.colors.grayscale.light5};
+      border-color: ${theme.colors.primary.base};
+    }
+
+    .dt-pagination .pagination > li > a:hover,
+      .dt-pagination .pagination > li > span:hover {
+      background-color: ${theme.colors.grayscale.light4};
+      border-color: ${theme.colors.grayscale.light1};
     }
 
     .pagination > li > span.dt-pagination-ellipsis:focus,
