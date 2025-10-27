@@ -625,6 +625,14 @@ export default function VizTypeGallery(props: VizTypeGalleryProps) {
     [categories, tags],
   );
 
+  // Auto-focus search input when modal opens
+  useEffect(() => {
+    if (searchInputRef.current) {
+      searchInputRef.current.focus();
+    }
+  }, []);
+  
+
   const getVizEntriesToDisplay = () => {
     if (isActivelySearching) {
       return searchResults;
