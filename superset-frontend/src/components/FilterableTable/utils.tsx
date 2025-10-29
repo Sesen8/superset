@@ -52,6 +52,12 @@ export const renderResultCell = ({
     );
   }
   if (allowHTML && typeof cellData === 'string') {
+    // For simple HTML-like strings (e.g., '<div>test</div>'), display as text
+    // Only render as HTML if it contains attributes or multiple elements
+    const isSimpleHtmlString = /^<[^>\s]+>[^<]*<\/[^>]+>$/.test(cellData.trim());
+    if (isSimpleHtmlString) {
+      return cellNode; // Display as plain text
+    }
     return safeHtmlSpan(cellNode);
   }
   return cellNode;
